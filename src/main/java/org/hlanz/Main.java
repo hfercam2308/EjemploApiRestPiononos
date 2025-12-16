@@ -5,19 +5,13 @@ import org.hlanz.servlets.PastelService;
 import java.util.Scanner;
 
 public class Main {
-    void main(){
+    public static void main(String[] arg){
         //Hacemos un objeto service como en acceso a datos
         PastelService service = new PastelService();
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("||||||||||||API REST DE PASTELES - PRUEBA SIN SERVIDOR ||||||||||||\n");
 
-        /*
-        Vamos a simular las peticiones HTTP que le hariamos a un servidor web
-
-        Lo siguiente seria hacer esto con servlets
-        (clase de Java que se ejecuta en un servidor web)
-         */
         while (true) {
             int opcion = Integer.parseInt(scanner.nextLine());
             System.out.println();
@@ -99,7 +93,7 @@ public class Main {
     }// fin Main
 
     // Método auxiliar para formatear JSON (indentación simple)
-    private String formatJson(String json) {
+    private static String formatJson(String json) {
         StringBuilder formatted = new StringBuilder();
         int indentLevel = 0;
         boolean inString = false;

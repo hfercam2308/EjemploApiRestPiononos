@@ -1,0 +1,192 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f5f1ed;
+}
+
+h1 {
+    color: #6b4e3d;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(90, 60, 40, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    border: 1px solid #d4c4b0;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #a67c52;
+    color: white;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f5f0;
+}
+
+tr:hover {
+    background-color: #ede4d9;
+}
+
+#loading {
+    text-align: center;
+    color: #8b6f47;
+}
+
+/* Estilos del formulario */
+.formulario-container {
+    margin-top: 40px;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #d4c4b0;
+    box-shadow: 0 2px 8px rgba(90, 60, 40, 0.15);
+}
+
+.formulario-container h2 {
+    margin-top: 0;
+    color: #6b4e3d;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #6b4e3d;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d4c4b0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background-color: #faf8f5;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #a67c52;
+    box-shadow: 0 0 5px rgba(166, 124, 82, 0.3);
+}
+
+/* Contenedor de botones en horizontal */
+.button-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background-color: #a67c52;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 4px rgba(90, 60, 40, 0.2);
+}
+
+button:hover {
+    background-color: #8b6f47;
+    box-shadow: 0 4px 8px rgba(90, 60, 40, 0.3);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(90, 60, 40, 0.2);
+}
+
+button:disabled {
+    background-color: #d4c4b0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Botones específicos */
+#btnSubmit {
+    background-color: #a67c52;
+}
+
+#btnSubmit:hover {
+    background-color: #8b6f47;
+}
+
+#btnCancelar {
+    background-color: #c9a882;
+}
+
+#btnCancelar:hover {
+    background-color: #b39570;
+}
+
+/* Botones de la tabla */
+.btn-editar {
+    background-color: #a67c52;
+    padding: 8px 16px;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.btn-editar:hover {
+    background-color: #8b6f47;
+}
+
+.btn-eliminar {
+    background-color: #b8856a;
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+.btn-eliminar:hover {
+    background-color: #9a6f54;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        margin: 20px auto;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}

@@ -3,13 +3,17 @@ package org.hlanz.mensaje;
 import org.hlanz.entity.Pastel;
 
 import java.util.List;
+import java.util.Locale;
 
-//Esto es para gestionar los JSON
 public class JsonUtil {
     public static String pastelToJson(Pastel p) {
-        return String.format(
+        return String.format(Locale.US,
                 "{\"id\":%d,\"nombre\":\"%s\",\"sabor\":\"%s\",\"precio\":%.2f,\"porciones\":%d}",
-                p.getId(), p.getNombre(), p.getSabor(), p.getPrecio(), p.getPorciones()
+                p.getId(),
+                escaparJson(p.getNombre()),
+                escaparJson(p.getSabor()),
+                p.getPrecio(),
+                p.getPorciones()
         );
     }
 
@@ -25,11 +29,10 @@ public class JsonUtil {
         return json.toString();
     }
 
-    // Convertir JSON simple a objeto Pastel (sin librerías externas)
+    // Convertir JSON simple a objeto Pastel
     public static Pastel jsonToPastel(String json) {
         Pastel pastel = new Pastel();
 
-        // Extraer valores del JSON de forma simple
         pastel.setNombre(extraerValor(json, "nombre"));
         pastel.setSabor(extraerValor(json, "sabor"));
 
@@ -65,5 +68,16 @@ public class JsonUtil {
             if (fin == -1) fin = json.indexOf("}");
             return json.substring(0, fin).trim();
         }
+    }
+
+    // ← NUEVO MÉTODO: Escapar caracteres especiales en JSON
+    private static String escaparJson(String texto) {
+        if (texto == null) return "";
+        return texto
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
     }
 }
